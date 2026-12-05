@@ -777,6 +777,10 @@ Deine Armeeliste kannst du online mit dem Armeebuilder zusammenstellen. Die <b>L
         <legend>Mission</legend>
         <div class="wahl" id="wahlMission"><!-- wird aus den Optionen gefuellt --></div>
       </fieldset>
+      <fieldset class="wahl-gruppe" id="wahlEreignisGruppe" hidden>
+        <legend>Zufallsereignis</legend>
+        <div class="wahl"><label><input type="checkbox" id="wahlEreignis" checked> Zufallsereignis mitwürfeln (2W6)</label></div>
+      </fieldset>
     </div>
 
     <div class="toolbar">
@@ -1723,7 +1727,7 @@ function kartenbau(opt) {
     return {
       version: STATE_VERSION,
       cfg: { w: cfg.w, h: cfg.h, circle: cfg.circle },
-      wahl: { zone: angehakt('wahlZone'), missionen: GRUPPEN.map(g => angehaktIn(g.div)) },
+      wahl: { zone: angehakt('wahlZone'), missionen: GRUPPEN.map(g => angehaktIn(g.div)), ...(opt.ereignis ? { ereignis: $('wahlEreignis').checked } : {}) },
       wurf,
       pieces, pieceSeq,
       zoneGrid,
@@ -1808,6 +1812,7 @@ function kartenbau(opt) {
       // Stand mit Missionen, die es hier nicht (mehr) gibt: alle anhaken
       if (roh.flat().length > 0 && missionen.flat().length === 0) missionen = GRUPPEN.map(g => g.werte);
       if (zonen.length) wahlSetzen(zonen, missionen);
+      if (opt.ereignis && typeof data.wahl.ereignis === 'boolean') $('wahlEreignis').checked = data.wahl.ereignis;
     }
     if (data.wurf && typeof data.wurf === 'object' && Object.hasOwn(PRESETS, data.wurf.zone)) {
       const gezogen = Array.isArray(data.wurf.missionen) ? data.wurf.missionen : [data.wurf.mission];
@@ -2319,7 +2324,7 @@ function kartenbau(opt) {
       if (!doppelt && inDerMitte <= 1) break;
     }
     wurf = { zone: chosen, missionen: gezogen };
-    if (opt.ereignis) wurf.ereignis = 2 + Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6);   // 2W6
+    if (opt.ereignis && $('wahlEreignis').checked) wurf.ereignis = 2 + Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6);   // 2W6
     zeigeWurf();
     const arten = gezogen.map(missionsArt);
     // Mittelstueck: Turm, Ruine (Die Ruine) oder Huegel (King of the Hill), genau mittig
@@ -2583,6 +2588,7 @@ function kartenbau(opt) {
     clearTimeout(_saveTimer);
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* nicht verfügbar */ }
     wahlSetzen(WAHL_START.zone, WAHL_START.missionen);
+    if (opt.ereignis) $('wahlEreignis').checked = true;
     wurf = null; zeigeWurf();
     _lastWritten = null;
     defaultTypes.length = INITIAL_TYPE_COUNT;
@@ -2680,6 +2686,11 @@ function kartenbau(opt) {
     ziel.textContent = '';
     wurfTeile().forEach(([was, wert], k) => ziel.append(k ? ' · ' : '', was + ': ', fett(wert)));
     $('blattBtn').hidden = !wurf;   // das A4-Blatt gibt es nur fuer gewuerfelte Karten
+  }
+  // Zufallsereignis an/aus (nur wo es eins gibt, also bei Battle March)
+  if (opt.ereignis) {
+    $('wahlEreignisGruppe').hidden = false;
+    $('wahlEreignis').addEventListener('change', saveState);
   }
   [...$('wahlZone').querySelectorAll('input'), ...missionsBoxen()].forEach(i => {
     i.addEventListener('change', () => {
