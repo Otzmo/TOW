@@ -29,7 +29,7 @@
 :root{
   --maroon:#4a3b28; --maroon-dark:#2e2418;
   --tan:#e3d6b8; --beige:#f3ecdc;
-  --p1:#e2c48c; --p2:#b9c6d6; --nml:#ded6c2;
+  --p1:#e3a596; --p2:#b9c6d6; --nml:#ded6c2;
   --grey-line:#b9a77f; --text:#2b2116; --messing:#8a6a3b;
   --scale:13px;
 }
@@ -640,7 +640,7 @@ Die vollständigen Regeln von The Old World findest du online.<p class="version-
 <div class="acc-body" id="mission-3-body" role="region" hidden="">
 <p><b>Aufstellung:</b> Jeder Spieler hat einen Versorgungswagen als zusätzliche Einheit.</p>
 <div class="statbox"><p><b>Versorgungswagen</b> · Schwerer Streitwagen · Basegröße 60×100&nbsp;mm · Einheitengröße 1</p>
-<table class="profile-table"><tbody><tr><th></th><th>B</th><th>KG</th><th>BF</th><th>S</th><th>W</th><th>LP</th><th>I</th><th>A</th><th>MW</th></tr><tr><td>Versorgungswagen</td><td>-</td><td>-</td><td>-</td><td>4</td><td>5</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Fahrer</td><td>4</td><td>2</td><td>3</td><td>3</td><td>-</td><td>1</td><td>3</td><td>1</td><td>6</td></tr><tr><td>Zugtier (x2)</td><td>8</td><td>-</td><td>-</td><td>3</td><td>-</td><td>1</td><td>2</td><td>1</td><td>4</td></tr></tbody></table>
+<table class="profile-table"><tbody><tr><th></th><th>B</th><th>KG</th><th>BF</th><th>S</th><th>W</th><th>LP</th><th>I</th><th>A</th><th>MW</th></tr><tr><td>Versorgungswagen</td><td>-</td><td>-</td><td>-</td><td>4</td><td>5</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Fahrer</td><td>-</td><td>2</td><td>3</td><td>3</td><td>-</td><td>1</td><td>3</td><td>1</td><td>6</td></tr><tr><td>Zugtier (x2)</td><td>6</td><td>-</td><td>-</td><td>3</td><td>-</td><td>1</td><td>2</td><td>1</td><td>4</td></tr></tbody></table>
 <p class="italic">Ausrüstung – Fahrer: Handwaffe. Zugtiere: Hufe, Hörner, Stoßzähne oder Ähnliches (Handwaffen). Rüstungswert: 5+. Sonderregeln: Einzelgänger, Geschlossene Reihen, In Sicherheit fliehen, Nichtkämpfer (kann keine Angriffsbewegung durchführen, nicht verfolgen, nicht überrennen und nicht nachrücken).</p></div>
 <p><b>Siegpunkte:</b></p>
 <ul>
@@ -651,7 +651,7 @@ Die vollständigen Regeln von The Old World findest du online.<p class="version-
 </div>
 </div>
 <h1>5. Siegpunkte</h1>
-<p>Am Ende von Runde 5 werden alle Siegpunkte zusammengerechnet. Wer mehr Punkte hat, gewinnt.</p><ul><li><b>Zerstörte Einheiten und Charaktere:</b> Punkte für vernichtete oder aus dem Spiel geflohene gegnerische Einheiten.</li><li><b>Angeschlagene Einheiten:</b> Einheiten mit 25 % oder weniger ihrer anfänglichen Einheitenstärke (Monster und alle Charaktere: ihrer anfänglichen Lebenspunkte) geben 50 % ihrer Siegpunkte ab.</li><li><b>Fliehende Einheiten:</b> Einheiten, die am Spielende fliehen, geben 50 % ihrer Siegpunkte ab. Das ist mit der vorigen Regel kumulativ.</li><li><b>General:</b> zusätzlich 50 Siegpunkte.</li><li><b>Banner:</b> jedes Banner 25 Siegpunkte, der Armeestandartenträger zusätzlich 25 Siegpunkte.</li><li><b>Missionspunkte:</b> siehe Kapitel 4.</li></ul>
+<p>Am Ende von Runde 5 werden alle Siegpunkte zusammengerechnet. Wer mehr Punkte hat, gewinnt.</p><ul><li><b>Zerstörte Einheiten und Charaktere:</b> Punkte für vernichtete oder aus dem Spiel geflohene gegnerische Einheiten.</li><li><b>Angeschlagene Einheiten:</b> Einheiten mit 25 % oder weniger ihrer anfänglichen Einheitenstärke (Monster und alle Charaktere: ihrer anfänglichen Lebenspunkte) geben 50 % ihrer Siegpunkte ab.</li><li><b>Fliehende Einheiten:</b> Einheiten, die am Spielende fliehen, geben 50 % ihrer Siegpunkte ab. Das ist mit der vorigen Regel kumulativ.</li><li><b>General:</b> zusätzlich 50 Siegpunkte.</li><li><b>Banner:</b> jedes Banner 25 Siegpunkte, der Armeestandartenträger zusätzlich 25 Siegpunkte.</li></ul>
 
 </div>
 </div>
@@ -1682,7 +1682,7 @@ function kartenbau(opt) {
   let pieceSeq = 1;
   let zoneGrid = [];
 
-  const ZONE_COLORS = { p1: '#e2c48c', p2: '#b9c6d6', nml: '#ded6c2', none: null };
+  const ZONE_COLORS = { p1: '#e3a596', p2: '#b9c6d6', nml: '#ded6c2', none: null };
 
   const defaultTypes = [
     { name: 'Wald',     w: 6,  d: 10, tex: 'tex-forest', color: '#6f9a4f' },
@@ -1733,6 +1733,7 @@ function kartenbau(opt) {
 
   function saveState() {
     kreisBeschriftung();
+    drawZones();   // Zonennamen weichen verschobenem Gelaende aus
     clearTimeout(_saveTimer);
     _saveTimer = setTimeout(writeState, 300);
   }
@@ -1990,6 +1991,49 @@ function kartenbau(opt) {
   }
 
 
+  /* Wo der Name einer Aufstellungszone steht: die Zellmitte der Zone, die dem
+     Schwerpunkt am naechsten liegt (bei schraegen Zonen liegt der Schwerpunkt
+     sonst ausserhalb). x, y in Zoll, y von unten. */
+  function zonenNamenPunkte() {
+    const punkte = [];
+    ['p1', 'p2'].forEach(key => {
+      const name = opt.zonenNamen && opt.zonenNamen[key];
+      if (!name) return;
+      let sx = 0, sy = 0, n = 0;
+      for (let r = 0; r < cfg.h; r++) for (let c = 0; c < cfg.w; c++)
+        if (zoneGrid[r] && zoneGrid[r][c] === key) { sx += c + 0.5; sy += r + 0.5; n++; }
+      if (!n) return;
+      const mx = sx / n, my = sy / n;
+      // Platz fuer den Schriftzug (in Zoll, grob): ganz in der Zone und frei von Gelaende und Markern
+      const bw = name.length * 1.05 + 1, bh = 2.2;
+      const inZone = (x, y) => { const c = Math.floor(x), r = Math.floor(y); return !!(zoneGrid[r] && zoneGrid[r][c] === key); };
+      const frei = (x, y) => {
+        const x0 = x - bw / 2, y0 = y - bh / 2;
+        if (x0 < 0 || y0 < 0 || x0 + bw > cfg.w || y0 + bh > cfg.h) return false;
+        for (const [fx, fy] of [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5], [0.5, 0], [0.5, 1]])
+          if (!inZone(x0 + fx * bw - (fx === 1 ? 0.01 : 0), y0 + fy * bh - (fy === 1 ? 0.01 : 0))) return false;
+        for (const pc of pieces) { const [pw, pd] = pBox(pc); if (rectsOverlap(x0, y0, bw, bh, pc.x - 1, pc.y - 2, pw + 2, pd + 3)) return false; }   // mit Platz fuer Koordinaten-Schild und Knoepfe
+        for (const t of treasures) if (rectsOverlap(x0, y0, bw, bh, t.x - 1, t.y - 1, 2, 2)) return false;
+        return true;
+      };
+      const kandidaten = [];
+      for (let r = 0; r < cfg.h; r++) for (let c = 0; c < cfg.w; c++)
+        if (zoneGrid[r] && zoneGrid[r][c] === key) kandidaten.push({ x: c + 0.5, y: r + 0.5, d: (c + 0.5 - mx) ** 2 + (r + 0.5 - my) ** 2 });
+      kandidaten.sort((a, b) => a.d - b.d);
+      const best = kandidaten.find(k => frei(k.x, k.y)) || kandidaten[0];
+      punkte.push({ name, x: best.x, y: best.y });
+    });
+    return punkte;
+  }
+  function zeichneZonenNamen(g, punkte, px, pyVonUnten, zoll) {
+    g.save();
+    g.font = '600 ' + Math.round(zoll * 1.6) + 'px "Crimson Pro", Georgia, serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(46, 36, 24, 0.55)';
+    punkte.forEach(p => g.fillText(p.name.toUpperCase(), px(p.x), pyVonUnten(p.y)));
+    g.restore();
+  }
+
   function drawZones() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let r = 0; r < cfg.h; r++) {
@@ -2019,7 +2063,10 @@ function kartenbau(opt) {
       ctx.strokeRect(boxLeft + 0.5, boxTop + 0.5, boxW - 1, boxH - 1);
       ctx.restore();
     });
+    zeichneZonenNamen(ctx, zonenNamenPunkte(), x => x * cfg.scale, y => (cfg.h - y) * cfg.scale, cfg.scale);
   }
+  // Die Schrift kommt evtl. erst nach dem ersten Zeichnen an
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawZones());
 
 
 
@@ -2703,7 +2750,7 @@ function kartenbau(opt) {
     g.fillStyle = '#f3ecdc'; g.fillRect(ox, oy, bW, bH);
 
     // Zonen
-    const ZC = { p1: '#e2c48c', p2: '#b9c6d6', nml: '#ded6c2' };
+    const ZC = { p1: '#e3a596', p2: '#b9c6d6', nml: '#ded6c2' };
     for (let r = 0; r < cfg.h; r++) {
       for (let col = 0; col < cfg.w; col++) {
         const v = zoneGrid[r] && zoneGrid[r][col];
@@ -2712,6 +2759,7 @@ function kartenbau(opt) {
         g.fillRect(cx(col), cy(r + 1), S, S);
       }
     }
+    zeichneZonenNamen(g, zonenNamenPunkte(), cx, cy, S);
 
     // Gitter
     g.lineWidth = 1;
@@ -2971,7 +3019,9 @@ function blattAkkordeon(bodyId) {
 // zonenTiefe: Offene Feldschlacht und Unerwartete Begegnung; passAbstand: Gebirgspass
 kartenbau({ endung: '', w: 48, h: 36, kreis: 14, umkreis: 16, zonenTiefe: 10, passAbstand: 16,
             speicher: 'battleMarchBuilderState', datei: 'battle-march-karte.png', auffrischen: '__refreshBuilder', ereignis: true,
+            zonenNamen: { p1: 'Angreifer', p2: 'Verteidiger' },
             blatt: { lang: 'de', titel: 'Battle March', zone: 'Aufstellungszone', keine: 'keine', ereignis: 'Zufallsereignis', spalten: 2,
+                     vorMission: [['Spielablauf', () => blattAbschnitt('panel-leitfaden', 'h1', '1. Spielablauf', ['H1'])]],
                      danach: [['Geländeregeln', () => blattAbschnitt('panel-leitfaden', 'h1', '2. Gelände', ['H1'])],
                               ['Siegpunkte', () => blattAbschnitt('panel-leitfaden', 'h1', '5. Siegpunkte', ['H1'])]] },
             marker: { name: 'Schatz', farbe: '#d4a52a', rand: '#6b4a1a', abstand: 3 },
@@ -2988,6 +3038,7 @@ kartenbau({ endung: '-core', w: 72, h: 48, kreis: 18, umkreis: 22, zonenTiefe: 1
               [['Hügel', 12, 24, 0], ['Wald', 23, 38, 90], ['Wald', 49, 14, 90], ['Ruine', 56, 40, 0], ['See', 17, 9, 90], ['Gebäude', 61, 26, 0]],
               [['Hügel', 23, 27, 0], ['Wald', 15, 40, 90], ['Wald', 41, 36, 90], ['Ruine', 40, 11, 0], ['Feld', 58, 24, 90], ['Gebäude', 16, 14, 90]]],
             speicher: 'coreBattleBuilderState', datei: 'core-battle-karte.png', auffrischen: '__refreshCore',
+            zonenNamen: { p1: 'Attacker', p2: 'Defender' },
             blatt: { lang: 'en', titel: 'Core Battle', zone: 'Deployment', keine: 'none', spalten: 3,
                      // englische Namen der Aufstellungszonen
                      zonen: { standard: 'Pitched Battle', aufeinandertreffen: 'Close Encounter', flanken: 'Opposed Flanks',
