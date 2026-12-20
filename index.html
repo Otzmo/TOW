@@ -2937,7 +2937,16 @@ function kartenbau(opt) {
       'p,ul{margin:0 0 .9mm}ul{padding-left:4mm}li{margin:0}figure{display:none}' +
       'table{border-collapse:collapse;width:100%;margin:.4mm 0 1mm;break-inside:avoid}th,td{border:.3pt solid #b9a77f;padding:.3mm 1mm;text-align:left;vertical-align:top}' +
       'th{background:#e3d6b8}.statbox{border-left:1mm solid #4a3b28;padding-left:2mm;margin:.8mm 0}.italic{font-style:italic}' +
-      '</style></head><body><div class="kopf">' + esc(b.titel) + '</div><p class="info">' +
+      '.leiste{position:fixed;top:8px;right:8px;display:flex;gap:6px;z-index:10;font-family:Georgia,serif}' +
+      '.leiste button{font:inherit;font-size:15px;padding:8px 14px;border:1.5px solid #4a3b28;border-radius:4px;background:#4a3b28;color:#fff;cursor:pointer}' +
+      '.leiste button.rand{background:#fff;color:#4a3b28}@media print{.leiste{display:none}}' +
+      '</style></head><body>' +
+      // Zurueck und Drucken; beim Drucken ausgeblendet, fixiert und damit ohne Einfluss auf die Seitenhoehe
+      '<div class="leiste"><button type="button" class="rand" onclick="zurueck()">' + esc(b.zurueck || 'Zurück') + '</button>' +
+      '<button type="button" onclick="window.print()">' + esc(b.drucken || 'Drucken') + '</button></div>' +
+      '<script>function zurueck(){try{window.close();}catch(e){}setTimeout(function(){if(window.opener){try{window.opener.focus();}catch(e){}}' +
+      'if(!window.closed){if(history.length>1)history.back();else if(window.frameElement)window.frameElement.remove();}},200);}<\/script>' +
+      '<div class="kopf">' + esc(b.titel) + '</div><p class="info">' +
       info.map(([was, wert]) => esc(was) + ': <b>' + esc(wert) + '</b>').join(' · ') + '</p>' +
       '<img class="karte" src="' + kartenBild(false, b.gelaende) + '" alt="">' +
       '<div class="spalten">' + teile.map(([titel, inhalt]) => '<h2>' + esc(titel) + '</h2>' + inhalt).join('') + '</div>' +
@@ -3020,6 +3029,7 @@ kartenbau({ endung: '', w: 48, h: 36, kreis: 14, umkreis: 16, zonenTiefe: 10, pa
             speicher: 'battleMarchBuilderState', datei: 'battle-march-karte.png', auffrischen: '__refreshBuilder', ereignis: true,
             zonenNamen: { p1: 'Angreifer', p2: 'Verteidiger' },
             blatt: { lang: 'de', titel: 'Battle March', zone: 'Aufstellungszone', keine: 'keine', ereignis: 'Zufallsereignis', spalten: 2,
+                     zurueck: '← Zurück zur Karte', drucken: '🖨 Drucken',
                      vorMission: [['Spielablauf', () => blattAbschnitt('panel-leitfaden', 'h1', '1. Spielablauf', ['H1'])]],
                      danach: [['Geländeregeln', () => blattAbschnitt('panel-leitfaden', 'h1', '2. Gelände', ['H1'])],
                               ['Siegpunkte', () => blattAbschnitt('panel-leitfaden', 'h1', '5. Siegpunkte', ['H1'])]] },
@@ -3039,6 +3049,7 @@ kartenbau({ endung: '-core', w: 72, h: 48, kreis: 18, umkreis: 22, zonenTiefe: 1
             speicher: 'coreBattleBuilderState', datei: 'core-battle-karte.png', auffrischen: '__refreshCore',
             zonenNamen: { p1: 'Attacker', p2: 'Defender' },
             blatt: { lang: 'en', titel: 'Core Battle', zone: 'Deployment', keine: 'none', spalten: 3,
+                     zurueck: '← Back to map', drucken: '🖨 Print',
                      // englische Namen der Aufstellungszonen
                      zonen: { standard: 'Pitched Battle', aufeinandertreffen: 'Close Encounter', flanken: 'Opposed Flanks',
                               begegnung: 'A Chance Encounter', gebirgspass: 'Mountain Pass', ueberfluegeln: 'Encirclement' },
